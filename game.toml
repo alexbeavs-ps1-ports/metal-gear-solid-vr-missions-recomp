@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Metal Gear Solid - VR Missions"
+id = "SLUS-00957"
+players = 1
+exe = "disc/SLUS_009.57"
+disc = "disc/Metal Gear Solid - VR Missions (USA).cue"
+discs = ["disc/Metal Gear Solid - VR Missions (USA).cue"]
+disc_serials = ["SLUS-00957"]
+load_address = "0x80010000"
+entry_pc = "0x80099908"
+text_size = "0x0009C800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Metal Gear Solid - VR Missions (USA).bin"
+cue_name = "Metal Gear Solid - VR Missions (USA).cue"
+boot_exe = "SLUS_009.57"
+known_sizes = [492487632]
+known_md5 = [
+  "377a3831fde4ee71af4700f7f3e57cc2",
+]
+known_sha1 = [
+  "e90b5c59d52af301521d51f1d035cb7851482bb9",
+]
+known_crc32 = [
+  "30e61ff3",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Metal Gear Solid - VR Missions Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "0f6dcb52b9fb7dee076c6ecfc45f50cdc13a724d91032421e545a9a14d6348e3"

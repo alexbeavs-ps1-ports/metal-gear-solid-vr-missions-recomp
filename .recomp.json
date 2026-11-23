@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Metal Gear Solid - VR Missions",
+  "system": "PS1",
+  "type": "recomp",
+  "toolchain": "psxrecomp",
+  "status": "exploring",
+  "project": "metal-gear-solid-vr-missions-recomp",
+  "original": {
+    "region": "USA",
+    "serial": "SLUS-00957"
+  }
+}
